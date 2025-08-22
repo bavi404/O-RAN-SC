@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: e2sim-test
+  namespace: ricplt
+spec:
+  containers:
+  - name: e2sim
+    image: ubuntu:22.04
+    command: ['/bin/bash', '-c']
+    args:
+    - |
+      apt-get update && apt-get install -y netcat-openbsd iputils-ping curl
+      echo 'Testing E2 connectivity to E2Term...'
+      echo 'E2Term SCTP service: 10.96.234.242:36422'
+      echo 'E2Term RMR service: 10.96.110.79:4561'
+      echo 'Kong proxy: 10.96.168.82:80'
+      ping -c 3 10.96.234.242
+      echo 'E2Sim test completed'
+      sleep 3600
+    securityContext:
+      runAsUser: 0

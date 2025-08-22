@@ -1,0 +1,4 @@
+NAMESPACE   NAME                        CLASS    HOSTS   ADDRESS     PORTS   AGE
+ricplt      ingress-ricplt-a1mediator   <none>   *       localhost   80      117s
+ricplt      ingress-ricplt-appmgr       <none>   *       localhost   80      3m7s
+ricplt      ingress-ricplt-e2mgr        <none>   *       localhost   80      2m31s

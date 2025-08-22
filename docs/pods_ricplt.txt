@@ -1,0 +1,18 @@
+NAME                                                         READY   STATUS             RESTARTS      AGE
+deployment-ricplt-a1mediator-5d556f9c88-h2m2v                1/1     Running            0             80m
+deployment-ricplt-alarmmanager-94bf6ff9d-zv7gb               1/1     Running            0             80m
+deployment-ricplt-appmgr-79848f94c-nknh6                     1/1     Running            8 (80m ago)   108m
+deployment-ricplt-e2mgr-856f655b4-mk5b8                      1/1     Running            3 (82m ago)   107m
+deployment-ricplt-e2term-alpha-d5fd5d9c6-cr5fz               1/1     Running            1 (79m ago)   107m
+deployment-ricplt-o1mediator-76c4646878-84r6s                1/1     Running            0             106m
+deployment-ricplt-rtmgr-78bbcbcc48-p6bgb                     1/1     Running            5 (76m ago)   80m
+deployment-ricplt-submgr-5fd584c59-q77jr                     1/1     Running            0             80m
+deployment-ricplt-vespamgr-59dbc9c5b-5w22f                   1/1     Running            0             80m
+deployment-ricplt-xapp-onboarder-767ff9b557-pzctp            1/2     ImagePullBackOff   0             87m
+deployment-ricplt-xapp-onboarder-98bfd97b9-6zfh5             1/2     ImagePullBackOff   0             87m
+e2sim-simple-test                                            1/1     Running            0             33m
+helloworld-ric-xapp-5f959b8-72hrb                            1/1     Running            0             3m48s
+r4-infrastructure-kong-7576f45794-26c98                      2/2     Running            0             108m
+r4-infrastructure-prometheus-alertmanager-64f9876d6d-46nk8   2/2     Running            0             108m
+r4-infrastructure-prometheus-server-bcc8cc897-bbrpx          1/1     Running            0             108m
+statefulset-ricplt-dbaas-server-0                            1/1     Running            1 (83m ago)   116m

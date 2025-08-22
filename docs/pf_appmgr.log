@@ -1,0 +1,5 @@
+Forwarding from 127.0.0.1:8082 -> 8080
+Forwarding from [::1]:8082 -> 8080
+Handling connection for 8082
+E0821 20:42:32.689301   29852 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 8082 -> 8080: error forwarding port 8080 to pod 5d978b28d399333ef1471253e4cbd5830fe0dd1b124b477a4174574421d1c1a9, uid : failed to execute portforward in network namespace \"/var/run/netns/cni-c37be45c-0914-83e3-4f38-6f0045dd08f7\": failed to connect to localhost:8080 inside namespace \"5d978b28d399333ef1471253e4cbd5830fe0dd1b124b477a4174574421d1c1a9\", IPv4: dial tcp4 127.0.0.1:8080: connect: connection refused IPv6 dial tcp6 [::1]:8080: connect: connection refused "
+error: lost connection to pod

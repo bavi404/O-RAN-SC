@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloworld-xapp
+  namespace: ricxapp
+  labels:
+    app: helloworld-xapp
+    xapp-type: test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: helloworld-xapp
+  template:
+    metadata:
+      labels:
+        app: helloworld-xapp
+    spec:
+      containers:
+      - name: helloworld
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        env:
+        - name: XAPP_NAME
+          value: 'HelloWorld'
+        - name: RIC_NAMESPACE
+          value: 'ricplt'
+        - name: RMR_PORT
+          value: '4561'
+        command: ['/bin/sh', '-c']
+        args:
+        - |
+          echo 'HelloWorld xApp starting...'
+          echo 'XAPP_NAME: '
+          echo 'RIC_NAMESPACE: '
+          echo 'RMR_PORT: '
+          echo 'Attempting to connect to RIC services...'
+          apk add --no-cache curl
+          curl -s http://10.96.168.82:80 || echo 'Kong proxy not accessible'
+          echo 'HelloWorld xApp running'
+          nginx -g 'daemon off;'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: helloworld-xapp-service
+  namespace: ricxapp
+spec:
+  selector:
+    app: helloworld-xapp
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
+  type: ClusterIP

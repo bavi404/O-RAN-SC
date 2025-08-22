@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: e2sim-simple-test
+  namespace: ricplt
+spec:
+  containers:
+  - name: e2sim
+    image: alpine:latest
+    command: ['/bin/sh', '-c']
+    args:
+    - |
+      echo 'E2Sim Simple Test starting...'
+      echo 'Testing E2 connectivity to RIC E2Term services...'
+      apk add --no-cache netcat-openbsd curl
+      echo '1. Testing E2Term RMR service (10.96.110.79:4561):'
+      nc -zv 10.96.110.79 4561 && echo 'SUCCESS: E2Term RMR accessible' || echo 'FAILED: E2Term RMR not accessible'
+      echo '2. Testing E2Term SCTP service (10.96.234.242:36422):'
+      nc -zv 10.96.234.242 36422 && echo 'SUCCESS: E2Term SCTP accessible' || echo 'FAILED: E2Term SCTP not accessible'
+      echo '3. Testing Kong proxy (10.96.168.82:80):'
+      curl -s --connect-timeout 5 http://10.96.168.82:80 | head -1 && echo 'SUCCESS: Kong proxy accessible' || echo 'FAILED: Kong proxy not accessible'
+      echo 'E2Sim connectivity test completed'
+      echo 'Keeping container alive for inspection...'
+      sleep 3600

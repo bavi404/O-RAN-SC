@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ric-xapp-test
+  namespace: ricxapp
+  labels:
+    app: ric-xapp-test
+    xapp-type: ric-integration
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ric-xapp-test
+  template:
+    metadata:
+      labels:
+        app: ric-xapp-test
+    spec:
+      containers:
+      - name: ric-xapp
+        image: ubuntu:22.04
+        command: ['/bin/bash', '-c']
+        args:
+        - |
+          echo 'RIC Integration xApp starting...'
+          echo 'Attempting to connect to RIC services...'
+          apt-get update && apt-get install -y netcat-openbsd curl iputils-ping
+          echo 'Testing connectivity to RIC components:'
+          echo '1. E2Term RMR service (10.96.110.79:4561):'
+          nc -zv 10.96.110.79 4561 || echo 'E2Term RMR connection failed'
+          echo '2. E2Term SCTP service (10.96.234.242:36422):'
+          nc -zv 10.96.234.242 36422 || echo 'E2Term SCTP connection failed'
+          echo '3. Kong proxy (10.96.168.82:80):'
+          curl -s --connect-timeout 5 http://10.96.168.82:80 | head -1 || echo 'Kong proxy connection failed'
+          echo '4. A1 Mediator (10.96.47.53:8088):'
+          nc -zv 10.96.47.53 8088 || echo 'A1 Mediator connection failed'
+          echo 'RIC Integration xApp test completed'
+          echo 'Keeping container alive for inspection...'
+          sleep 3600
+        securityContext:
+          runAsUser: 0
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ric-xapp-test-service
+  namespace: ricxapp
+spec:
+  selector:
+    app: ric-xapp-test
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: 8080
+  type: ClusterIP

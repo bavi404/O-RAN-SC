@@ -1,0 +1,13 @@
+# Minimal overrides to expose Kong for E2Term via NodePort
+global:
+  kong:
+    proxy:
+      service:
+        type: NodePort
+        http:
+          nodePort: 30080
+        https:
+          nodePort: 30443
+
+
+
